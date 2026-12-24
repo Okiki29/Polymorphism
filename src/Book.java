@@ -19,6 +19,6 @@ public class Book extends Product implements Printable {
 
     @Override
     public String getDisplayText() {
-        return this + " | Final price: " + calculatePrice();
+        return this + " | Final price: " + calculatePrice()
     }
 }
