@@ -1,24 +1,19 @@
+
+
+import java.util.ArrayList;
+
 public class Main {
     public static void main(String[] args) {
-        Productservice service = new Productservice();
+        ArrayList<Printable> items = new ArrayList<>();
+        items.add(new Book("Java Programming", 45.00, "John Smith"));
+        items.add(new Invoice("INV-1001", 75.0));
+        items.add(new Book("OOP Explained", 30.00, "Jane Murphy"));
+        items.add(new Customer("Alex Murphy", "alex@example.com"));
 
-        service.addProduct(
-                new Book("Java Programming", 45.00, "John Smith")
-        );
-        service.addProduct(
-                new Software("Video Editor", 80.00, "Annual")
-        );
-        service.addProduct(
-                new Product("Notebook", 10.00)
-        );
-        service.addProduct(
-                new Electronics("Headphones", 100.00, 24)
-        );
-        service.addProduct(
-                new Electronics("Wireless Mouse", 50.00, 12)
-        );
+        Displayservice service = new Displayservice();
+        service.displayAll(items);
 
-        service.displayProducts();
-        System.out.printf("Total: %.2f%n", service.calculateTotal());
+        Identifiable identifiableInvoice = new Invoice("INV-1002", 12.5);
+        System.out.println("Invoice ID: " + identifiableInvoice.getId());
     }
 }

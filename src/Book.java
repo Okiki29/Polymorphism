@@ -1,13 +1,10 @@
-public class Book extends Product {
+
+public class Book extends Product implements Printable {
     private final String author;
 
     public Book(String name, double price, String author) {
         super(name, price);
         this.author = author;
-    }
-
-    public String getAuthor() {
-        return author;
     }
 
     @Override
@@ -18,5 +15,10 @@ public class Book extends Product {
     @Override
     public String toString() {
         return super.toString() + " | Author: " + author;
+    }
+
+    @Override
+    public String getDisplayText() {
+        return this + " | Final price: " + calculatePrice();
     }
 }
