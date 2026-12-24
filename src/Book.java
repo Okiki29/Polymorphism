@@ -7,10 +7,6 @@ public class Book extends Product implements Printable {
         this.author = author;
     }
 
-    public String getAuthor() {
-        return author;
-    }
-
     @Override
     public double calculatePrice() {
         return getPrice() * 0.90;
@@ -23,6 +19,6 @@ public class Book extends Product implements Printable {
 
     @Override
     public String getDisplayText() {
-        return toString() + " | Final price: " + calculatePrice();
+        return this + " | Final price: " + calculatePrice();
     }
 }

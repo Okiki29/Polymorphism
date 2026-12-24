@@ -8,10 +8,6 @@ public class Product {
         this.price = price;
     }
 
-    public String getName() {
-        return name;
-    }
-
     public double getPrice() {
         return price;
     }
